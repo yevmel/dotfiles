@@ -33,5 +33,8 @@ link $PWD/gitconfig ~/.gitconfig
 link $PWD/editorconfig ~/.editorconfig
 link $PWD/npmrc ~/.npmrc
 
+mkdir -p ~/.pi/agent
+link $PWD/AGENTS.md ~/.pi/agent/AGENTS.md
+
 # mkdir -p $HOME/.config/htop && ln -s $PWD/htoprc ~/.config/htop/htoprc
 
