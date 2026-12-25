@@ -36,5 +36,7 @@ link $PWD/npmrc ~/.npmrc
 mkdir -p ~/.pi/agent
 link $PWD/AGENTS.md ~/.pi/agent/AGENTS.md
 
+bash $PWD/vibe/install_vibe.sh
+
 # mkdir -p $HOME/.config/htop && ln -s $PWD/htoprc ~/.config/htop/htoprc
 
