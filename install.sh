@@ -36,6 +36,10 @@ link $PWD/npmrc ~/.npmrc
 mkdir -p ~/.pi/agent
 link $PWD/AGENTS.md ~/.pi/agent/AGENTS.md
 
+mkdir -p ~/.pi/agent/extensions
+link $PWD/pi/ntfy-notifications.ts ~/.pi/agent/extensions/ntfy-notifications.ts
+link $PWD/pi/elapsed-status.ts ~/.pi/agent/extensions/elapsed-status.ts
+
 bash $PWD/vibe/install_vibe.sh
 
 # mkdir -p $HOME/.config/htop && ln -s $PWD/htoprc ~/.config/htop/htoprc
