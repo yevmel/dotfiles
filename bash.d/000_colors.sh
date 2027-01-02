@@ -2,6 +2,24 @@
 
 # http://mediadoneright.com/content/ultimate-git-ps1-bash-prompt
 
+# Detect terminal background: "dark" or "light"
+# Priority: manual override > COLORFGBG env var > default (dark)
+# Set TERM_BACKGROUND=light or TERM_BACKGROUND=dark to force
+if [ -z "$TERM_BACKGROUND" ]; then
+    if [ -n "$COLORFGBG" ]; then
+        # COLORFGBG format: "foreground;background"
+        # Background 0-6 = dark, 7-15 = light
+        _bg="${COLORFGBG##*;}"
+        if [ "$_bg" -ge 7 ] 2>/dev/null; then
+            TERM_BACKGROUND="light"
+        else
+            TERM_BACKGROUND="dark"
+        fi
+    else
+        TERM_BACKGROUND="dark"
+    fi
+fi
+
 # Reset
 Color_Off="\[\033[0m\]"       # Text Reset
 
@@ -74,3 +92,22 @@ On_IBlue="\[\033[0;104m\]"    # Blue
 On_IPurple="\[\033[10;95m\]"  # Purple
 On_ICyan="\[\033[0;106m\]"    # Cyan
 On_IWhite="\[\033[0;107m\]"   # White
+
+# Adaptive prompt colors — pick based on terminal background
+# Dark backgrounds: use high-intensity variants for visibility
+# Light backgrounds: use regular/darker variants for contrast
+if [ "$TERM_BACKGROUND" = "light" ]; then
+    Prompt_Date="\[\033[0;31m\]"     # Regular red (not high-intensity)
+    Prompt_User="\[\033[38;5;22m\]"   # Dark green
+    Prompt_Host="\[\033[0;34m\]"     # Regular blue (not high-intensity)
+    Prompt_Path="\[\033[0;35m\]"     # Purple
+    Prompt_Git="\[\033[38;5;130m\]"   # Dark orange
+    Prompt_Arrow="\[\033[0;30m\]"    # Black
+else
+    Prompt_Date="$IRed"
+    Prompt_User="$Green"
+    Prompt_Host="$IBlue"
+    Prompt_Path="$Cyan"
+    Prompt_Git="$Yellow"
+    Prompt_Arrow="$Color_Off"
+fi
